@@ -96,7 +96,10 @@
 
           const price = document.createElement('span');
           price.className = 'price';
-          price.textContent = `$${book.price}`;
+          price.textContent = book.published_year ? `Published: ${book.published_year}` : 'Year N/A';
+
+
+
 
           li.appendChild(details);
           li.appendChild(price);
