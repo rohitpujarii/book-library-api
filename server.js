@@ -8,15 +8,16 @@ connectDB();
 const app = express();
 app.use(express.json());
 
-// Sync models with MySQL
+// Serve static frontend
+app.use(express.static('public'));
+
+// Sync models with PostgreSQL
 sequelize.sync({ alter: true })
   .then(() => console.log('Tables synced'));
 
-  app.get('/', (req, res) => {
-  res.send('API is running');
-});
-    
+// API routes
 app.use('/api/books', require('./routes/books'));
 
+// Root route already served by index.html
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
