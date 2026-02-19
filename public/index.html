@@ -3,6 +3,80 @@
 <head>
   <meta charset="UTF-8">
   <title>Book Library</title>
+  <style>
+    /* General Styles */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f8f9fa, #e0f7fa);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      margin-top: 40px;
+      color: #00796b;
+      font-size: 3rem;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+
+    /* Book List */
+    ul#books {
+      list-style-type: none;
+      padding: 0;
+      width: 80%;
+      max-width: 700px;
+      margin-top: 30px;
+    }
+
+    ul#books li {
+      background: #ffffff;
+      margin: 10px 0;
+      padding: 15px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    ul#books li:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Book Details */
+    .title {
+      font-weight: bold;
+      color: #00796b;
+      font-size: 1.2rem;
+    }
+
+    .author {
+      font-style: italic;
+      color: #555;
+    }
+
+    .price {
+      color: #ff6f00;
+      font-weight: bold;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      ul#books li {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .price {
+        margin-top: 5px;
+      }
+    }
+  </style>
 </head>
 <body>
   <h1>Book Library</h1>
@@ -16,7 +90,17 @@
         const ul = document.getElementById('books');
         data.forEach(book => {
           const li = document.createElement('li');
-          li.textContent = `${book.title} by ${book.author} - $${book.price}`;
+
+          const details = document.createElement('div');
+          details.innerHTML = `<span class="title">${book.title}</span> by <span class="author">${book.author}</span>`;
+
+          const price = document.createElement('span');
+          price.className = 'price';
+          price.textContent = `$${book.price}`;
+
+          li.appendChild(details);
+          li.appendChild(price);
+
           ul.appendChild(li);
         });
       })
